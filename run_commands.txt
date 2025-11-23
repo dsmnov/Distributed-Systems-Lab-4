@@ -1,0 +1,18 @@
+Docker build commands:
+  docker build -t library-1:latest .\library-1\
+  docker build -t library-2:latest .\library-2\
+  docker build -t service-a-orderservice:latest .\service-a-orderservice\
+  docker build -t service-b-orchestrator:latest .\service-b-orchestrator\
+  docker build -t service-c-orderlog:latest .\service-c-orderlog\
+
+K8s build commands:
+  kubectl apply -f k8s.yaml
+
+K8s check status:
+  kubectl get pods
+
+Communicate with Service A for MAC/LINUX:
+  curl -X POST http://localhost:30080/order -H "Content-Type: application/json" -d '{"title":"1984","user_id":1}'
+
+Communicate with Service A for POWERSHELL:
+  Invoke-WebRequest -Uri "http://localhost:30080/order" -Method POST -ContentType "application/json" -Body '{"title":"1984","user_id":1}'
